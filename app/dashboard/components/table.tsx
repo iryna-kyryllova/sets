@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { Component, ComponentCategory } from "@/lib/types";
 import { Box, Cpu, Fan, HardDrive, MemoryStick, Monitor, Plus, Server, Zap } from "lucide-react";
 import { useState } from "react";
+import { AddComponentDialogContent } from "./add-component-dialog";
 
 const iconMap: Record<ComponentCategory['icon'], React.ElementType> = {
   Cpu,
@@ -68,6 +69,14 @@ export function TableParts({ components, selectedByCategory, onSelectedComponent
                       {selected ? 'Change' : 'Add'}
                     </Button>
                   </DialogTrigger>
+                  <AddComponentDialogContent
+                    categoryId={category.id}
+                    categoryName={category.name}
+                    onSelect={(componnet) => {
+                      onSelectedComponent(category.id, componnet)
+                      setOpenCategoryId(null)
+                    }}
+                  />
                 </Dialog>
               </TableCell>
             </TableRow>
