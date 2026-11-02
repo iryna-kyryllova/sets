@@ -6,6 +6,7 @@ import type { Component } from "@/lib/types"
 import { useCallback, useState } from "react"
 import { TableParts } from "./table"
 import { componentCategories } from "@/lib/constants"
+import { SaveBuildDialog } from "./save-build-dialog"
 
 export const CurrentBuild = () => {
   const [selectedbyCategory, setSelectedbyCategory] = useState<Record<string, Component | null>>({})
@@ -23,6 +24,7 @@ export const CurrentBuild = () => {
       </div>
       <div className="min-w-0 overflow-x-auto">
         <TableParts components={componentCategories} selectedByCategory={selectedbyCategory} onSelectedComponent={onSelectedComponent} />
+        <SaveBuildDialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen} selectedByCategory={selectedbyCategory} />
       </div>
     </>
   )

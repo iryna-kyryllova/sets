@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Component, ComponentCategory } from "@/lib/types";
 import { Box, Cpu, Fan, HardDrive, MemoryStick, Monitor, Plus, Server, Zap } from "lucide-react";
 import { useState } from "react";
@@ -83,6 +83,14 @@ export function TableParts({ components, selectedByCategory, onSelectedComponent
           )
         })}
       </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={5}>
+            <p className="font-medium">Set Price:</p>
+            <p className="font-large text-gray500">{new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(totalPrice)}</p>
+          </TableCell>
+        </TableRow>
+      </TableFooter>
     </Table>
   )
 }
