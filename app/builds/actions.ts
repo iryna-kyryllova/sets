@@ -120,3 +120,16 @@ export async function toggleLikeAction(formData: FormData) {
   revalidatePath('/builds/explore')
   revalidatePath('/dashboard')
 }
+
+export async function editBuildPageAction(id: string) {
+    return await prisma.build.findFirst({
+      where: { id },
+      include: {
+        components: {
+          include: {
+            component: true
+          }
+        }
+      }
+    })
+}
