@@ -1,8 +1,9 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import { getMyBuilds } from "./actions";
+import { deleteBuildAction, getMyBuilds } from "./actions";
 import { TypographyH3 } from "@/components/ui/typography-h3";
 import { BuildCard } from "./components/builds-card";
+import { DeleteBuildButton } from "./components/delete-build-button";
 
 export default async function MyBuilds() {
   const session = await auth()
@@ -22,7 +23,7 @@ export default async function MyBuilds() {
           builds.length > 0 ? (
             builds.map(b => (
               <BuildCard key={b.id} build={b}>
-                ...
+                <DeleteBuildButton buildId={b.id} deleteAction={deleteBuildAction} />
               </BuildCard>
             ))
           ) : (
