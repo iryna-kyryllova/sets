@@ -1,8 +1,10 @@
 import { auth } from "@/auth";
 import { notFound } from "next/navigation";
-import { getPublicBuild } from "../actions";
+import { getPublicBuild, toggleLikeAction } from "../actions";
 import { TypographyH1 } from "@/components/ui/typography-h1";
 import { BuildCard } from "../components/builds-card";
+import { Button } from "@/components/ui/button";
+import { ThumbsUp } from "lucide-react";
 
 export default async function ExplorePage() {
   const session = await auth()
@@ -23,8 +25,19 @@ export default async function ExplorePage() {
             {
               builds.map(b => {
                 const isLiked = Array.isArray(b.likes) && b.likes.length > 0
+
                 return (
-                  <BuildCard key={b.id} build={b}>...</BuildCard>
+                  <BuildCard key={b.id} build={b}>
+                    <div className="flex flex-wrap gap-2">
+                      <form action={toggleLikeAction} className="contents">
+                        <input type="hidden" name="buildId" value={b.id} />
+                        <Button type="submit" variant={isLiked ? 'outline' : 'secondary'} size="sm">
+                          <ThumbsUp className={`h-4 w-4 mr-1 ${isLiked ? "fill-current" : ""}`} />
+                          {b._count.likes}
+                        </Button>
+                      </form>
+                    </div>
+                  </BuildCard>
                 )
               })
             }
