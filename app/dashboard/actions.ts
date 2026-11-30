@@ -106,3 +106,17 @@ export async function getComponentsByCategory(categoryId: string): Promise<Compo
     socket: c.socket
   }))
 }
+
+export async function getPopularBuilds(limit = 3) {
+  return prisma.build.findMany({
+    where: {
+      isPublic: true,
+      likes: { some: {} }
+    },
+    orderBy: { likes: { _count: "desc" } },
+    take: limit,
+    include: {
+      _count: { select: { likes: true } }
+    }
+  })
+}
